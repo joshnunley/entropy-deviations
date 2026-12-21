@@ -1,0 +1,8 @@
+PASS submodular example, 256 ordered pairs and Zhang-Yeung value -1
+PASS binary Zhang-Yeung exponent 1/6 moment in [8913,8914]/10000
+PASS binary Zhang-Yeung exponent 1/5 moment in [189339,189340]/10000
+PASS all 255 binary three-column supports, conditional moment and signed counts
+PASS chain 4096 words, simultaneous violation probability 243/17210368
+PASS all 16 projection counts on 156 product rows, invalid contact rejected
+PASS tagged union, 64 query pairs including order 1/2 and broken sharing test
+PASS sharp finite projection bounds in dimensions 2, 3 and 4

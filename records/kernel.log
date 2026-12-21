@@ -1,0 +1,117 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compiling Basics
+compiling Fibers
+compiling Relative
+compiling Layer
+compiling Change
+compiling Gibbs
+compiling Deviation
+compiling Rare
+compiling Uniform
+compiling Sharp
+compiling Transfers
+compiling FiberPower
+compiling Profiles
+compiling Product
+compiling Continuations
+compiling DegreeEntropy
+compiling Orders
+compiling Contacts
+compiling Signed
+compiling Mixture
+compiling Audit
+Deviation.cross_entropy depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.data_processing depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.layer_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.certificate depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.certify_cut depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.transfer depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.changed_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.observed_nonneg depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.gibbs depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.moment depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.tail depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.event_profile depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.moment_forces_mean depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Rows.generated depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Rows.scheme depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Rows.rare_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Rows.tail_witness depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Rows.moment_witness depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cut_addTop depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fiber_log depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fiber_power depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.generated depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.scheme depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.formula depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.counts depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.origin_loss depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.pair_scheme depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.pair_loss depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Pieces.event_size depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.supply_pair depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.supply_key depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.supply_law depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.gap_le depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.local_attained depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.order_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.order_attained depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Contact.all_obey depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Contact.relevant depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Contact.raw depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Contact.exact_contact depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Contact.union_bounds depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.log_sum depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.signed_test depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.form_blend depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.rigid depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.simultaneous depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.ordinary_sum depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.certify_ordinary depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.forced_sum depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.certify_forced depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.seven_forced depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.seven_exact depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.certified_fiber_power depends on axioms [propext, Classical.choice, Quot.sound]
+Checked 195 project declarations in modules [Relative,
+ Fibers,
+ Layer,
+ Transfers,
+ Change,
+ Gibbs,
+ Deviation,
+ Rare,
+ Uniform,
+ Sharp,
+ FiberPower,
+ Profiles,
+ Product,
+ Continuations,
+ DegreeEntropy,
+ Orders,
+ Contacts,
+ Signed,
+ Mixture]
+Checked 44 required transitive dependencies
+replaying Basics
+replaying Fibers
+replaying Relative
+replaying Layer
+replaying Change
+replaying Gibbs
+replaying Deviation
+replaying Rare
+replaying Uniform
+replaying Sharp
+replaying Transfers
+replaying FiberPower
+replaying Profiles
+replaying Product
+replaying Continuations
+replaying DegreeEntropy
+replaying Orders
+replaying Contacts
+replaying Signed
+replaying Mixture
+replaying Audit
+PASS compiled and replayed 21 modules. Audited 53 endpoints.

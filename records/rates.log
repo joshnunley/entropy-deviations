@@ -1,0 +1,7 @@
+PASS complete upward-family enumeration compared with cuts and dual proofs 6235
+PASS sole top coefficient 7, empty transfer list, forced -7 and ordinary 0
+PASS sparse submask lattices 5, 10 and bits 4 and 255, 120 comparisons
+PASS Zhang-Yeung cost 6, negative forced-top price and deterministic example
+PASS 256 columns, 240 dependencies, sparse listed sets
+PASS rejected five damaged signed or wrong-mode certificates
+PASS rejected 14 altered certificates and 9 invalid inputs on both paths

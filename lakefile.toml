@@ -1,0 +1,92 @@
+name = "entropyDeviations"
+version = "1.0.0"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Basics"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Fibers"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Relative"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Layer"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Change"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Gibbs"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Deviation"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Rare"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Uniform"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Sharp"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Transfers"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "FiberPower"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Profiles"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Product"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Continuations"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "DegreeEntropy"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Orders"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Contacts"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Signed"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Mixture"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Audit"
+srcDir = "lean"
