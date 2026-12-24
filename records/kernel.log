@@ -37,6 +37,14 @@ compiling Copy
 compiling Examples
 compiling SixRows
 compiling Vectors
+compiling Coupled
+compiling Statistics
+compiling Extract
+compiling Union
+compiling Degrees
+compiling Curves
+compiling Suppliers
+compiling Mesh
 compiling Audit
 Deviation.cross_entropy depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.data_processing depends on axioms [propext, Classical.choice, Quot.sound]
@@ -165,7 +173,48 @@ Deviation.four_submodular depends on axioms [propext, Classical.choice, Quot.sou
 Deviation.four_least depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.four_occurs depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.four_classical depends on axioms [propext, Classical.choice, Quot.sound]
-Checked 813 project declarations in modules [Relative,
+Deviation.coupled_eq depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.localRate_continuous depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.globalRate_continuous depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.localRate_smul depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.globalRate_smul depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.stat_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.stat_slack depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.stat_attained depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.max_attained depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.entropy_le_card depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.couple depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.extract depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.kernel_mean depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.join_row depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.union_local depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.union_global depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.merge_local depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.merge_global depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.merge_root depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.merge_size depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.mark_obeys depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.realize_degrees depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.degree_profiles depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.degree_profiles_exact depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.signed_growth depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.signed_degrees depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.signed_degrees_full depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.signed_degrees_reduced depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.stat_empty depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.stat_size depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.Table.degLog_loss depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.curve_greatest depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.curve_convex depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.curve_lipschitz depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.curve_query depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.order_cover depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.curve_union depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.root_alone depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.separate_suppliers depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.diagonal_choice depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.uniform_curves depends on axioms [propext, Classical.choice, Quot.sound]
+Checked 1055 project declarations in modules [Relative,
  Fibers,
  Layer,
  Transfers,
@@ -201,8 +250,16 @@ Checked 813 project declarations in modules [Relative,
  Copy,
  Examples,
  SixRows,
- Vectors]
-Checked 75 required transitive dependencies
+ Vectors,
+ Coupled,
+ Statistics,
+ Extract,
+ Union,
+ Degrees,
+ Curves,
+ Suppliers,
+ Mesh]
+Checked 89 required transitive dependencies
 replaying Basics
 replaying Fibers
 replaying Relative
@@ -241,5 +298,13 @@ replaying Copy
 replaying Examples
 replaying SixRows
 replaying Vectors
+replaying Coupled
+replaying Statistics
+replaying Extract
+replaying Union
+replaying Degrees
+replaying Curves
+replaying Suppliers
+replaying Mesh
 replaying Audit
-PASS compiled and replayed 39 modules. Audited 127 endpoints.
+PASS compiled and replayed 47 modules. Audited 168 endpoints.

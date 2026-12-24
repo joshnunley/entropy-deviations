@@ -35,6 +35,14 @@ import Copy
 import Examples
 import SixRows
 import Vectors
+import Coupled
+import Statistics
+import Extract
+import Union
+import Degrees
+import Curves
+import Suppliers
+import Mesh
 
 /-! Traverse the project dependency graph separately for every endpoint. -/
 open Lean
@@ -167,7 +175,48 @@ run_cmd do
                 ``Deviation.four_submodular,
                 ``Deviation.four_least,
                 ``Deviation.four_occurs,
-                ``Deviation.four_classical]
+                ``Deviation.four_classical,
+                ``Deviation.coupled_eq,
+                ``Deviation.localRate_continuous,
+                ``Deviation.globalRate_continuous,
+                ``Deviation.localRate_smul,
+                ``Deviation.globalRate_smul,
+                ``Deviation.stat_bound,
+                ``Deviation.stat_slack,
+                ``Deviation.stat_attained,
+                ``Deviation.max_attained,
+                ``Deviation.entropy_le_card,
+                ``Deviation.couple,
+                ``Deviation.extract,
+                ``Deviation.kernel_mean,
+                ``Deviation.join_row,
+                ``Deviation.union_local,
+                ``Deviation.union_global,
+                ``Deviation.merge_local,
+                ``Deviation.merge_global,
+                ``Deviation.merge_root,
+                ``Deviation.merge_size,
+                ``Deviation.mark_obeys,
+                ``Deviation.realize_degrees,
+                ``Deviation.degree_profiles,
+                ``Deviation.degree_profiles_exact,
+                ``Deviation.signed_growth,
+                ``Deviation.signed_degrees,
+                ``Deviation.signed_degrees_full,
+                ``Deviation.signed_degrees_reduced,
+                ``Deviation.Model.stat_empty,
+                ``Deviation.Model.stat_size,
+                ``Deviation.Model.Table.degLog_loss,
+                ``Deviation.Model.curve_greatest,
+                ``Deviation.Model.curve_convex,
+                ``Deviation.Model.curve_lipschitz,
+                ``Deviation.curve_query,
+                ``Deviation.order_cover,
+                ``Deviation.curve_union,
+                ``Deviation.root_alone,
+                ``Deviation.separate_suppliers,
+                ``Deviation.diagonal_choice,
+                ``Deviation.uniform_curves]
   let links := [
     (``Deviation.moment, ``Deviation.changed_bound),
     (``Deviation.moment, ``Deviation.layer_bound),
@@ -243,7 +292,21 @@ run_cmd do
     (``Deviation.zhang_yeung, ``Deviation.five_columns),
     (``Deviation.zy_moment, ``Deviation.zhang_yeung),
     (``Deviation.zy_moment, ``Deviation.cost_zy),
-    (``Deviation.four_least, ``Deviation.least_dual)]
+    (``Deviation.four_least, ``Deviation.least_dual),
+    (``Deviation.extract, ``Deviation.couple),
+    (``Deviation.realize_degrees, ``Deviation.merge_local),
+    (``Deviation.realize_degrees, ``Deviation.merge_global),
+    (``Deviation.realize_degrees, ``Deviation.coupled_eq),
+    (``Deviation.degree_profiles, ``Deviation.extract),
+    (``Deviation.degree_profiles, ``Deviation.realize_degrees),
+    (``Deviation.signed_degrees, ``Deviation.signed_growth),
+    (``Deviation.signed_degrees, ``Deviation.extract),
+    (``Deviation.signed_degrees_reduced, ``Deviation.signed_degrees),
+    (``Deviation.separate_suppliers, ``Deviation.signed_degrees),
+    (``Deviation.curve_union, ``Deviation.order_cover),
+    (``Deviation.uniform_curves, ``Deviation.degree_profiles),
+    (``Deviation.uniform_curves, ``Deviation.Model.curve_lipschitz),
+    (``Deviation.uniform_curves, ``Deviation.diagonal_choice)]
   let mut all : NameSet := {}
   let mut mods := #[]
   let mut count : Nat := 0
@@ -262,7 +325,7 @@ run_cmd do
       seen := seen.insert n
       let some idx := env.getModuleIdxFor? n | continue
       let mod := env.header.moduleNames[idx]!
-      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents, `Flow, `Listed, `Copy, `Examples, `SixRows, `Vectors].contains mod do continue
+      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents, `Flow, `Listed, `Copy, `Examples, `SixRows, `Vectors, `Coupled, `Statistics, `Extract, `Union, `Degrees, `Curves, `Suppliers, `Mesh].contains mod do continue
       unless mods.contains mod do mods := mods.push mod
       unless all.contains n do
         all := all.insert n

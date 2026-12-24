@@ -160,5 +160,37 @@ name = "Vectors"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "Coupled"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Statistics"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Extract"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Union"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Degrees"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Curves"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Suppliers"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Mesh"
+srcDir = "lean"
+
+[[lean_lib]]
 name = "Audit"
 srcDir = "lean"

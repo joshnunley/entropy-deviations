@@ -22,6 +22,10 @@ Version 1.0.0 checked the finite steps described in the numbered sections below 
 | Section 3 | [Flow](lean/Flow.lean) proves that a maximum flow exists on a finite order and that its transfers certify the best upward closed choice, with `min_cut_up` and `min_cut_selects` for minimum cuts. [Listed](lean/Listed.lean) applies this to the listed closures: `cost_listed`, `cost_cut`, `cut_selection` and `flow_certificate`. `tops_cover` and `cut_table` give the small table read off from a cut. |
 | Zhang–Yeung | `zhang_yeung` in [Copy](lean/Copy.lean) proves the inequality from two rows drawn independently given a common key and eleven elemental inequalities. [Examples](lean/Examples.lean) has the price six, its transfers, the five maximal omitted sets and the prices of mutual information. `six_critical` and `six_above` in [SixRows](lean/SixRows.lean) enclose the two moments. |
 | Examples of Section 4 | `fifths_least`, `four_least`, `four_occurs` and `four_classical` in [Vectors](lean/Vectors.lean). |
+| Theorem 6 | `degree_profiles` in [Degrees](lean/Degrees.lean), with upper budgets, and `degree_profiles_exact` without them. [Coupled](lean/Coupled.lean) defines the joint rows and their contact sets, [Extract](lean/Extract.lean) proves the direction from tables to joint laws and [Union](lean/Union.lean) the tagged union. `realize_degrees` gives one sequence of tables for all pairs of column sets and all orders at once. |
+| Orders of the degree statistic | `stat_bound`, `stat_slack` and `stat_attained` in [Statistics](lean/Statistics.lean) cover every order p with 0 < p ≤ ∞. |
+| Corollary 7 | `signed_degrees` in [Degrees](lean/Degrees.lean), with `signed_degrees_full` for the full list and `signed_degrees_reduced` for the shorter one. `separate_suppliers` in [Suppliers](lean/Suppliers.lean) is the grid example with four against three. |
+| Corollary 8 | `uniform_curves` in [Mesh](lean/Mesh.lean). [Curves](lean/Curves.lean) proves that G is a maximum over laws, convex and Lipschitz with constant log of the table size, and bounds it for a union of k tables. |
 
 ## 1. From a schema to the Lean predicates
 
