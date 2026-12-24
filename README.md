@@ -2,6 +2,8 @@
 
 Verification for *How often can an entropy inequality fail on one observation?* The paper asks how often the observed negative log probabilities violate a linear inequality valid in expectation. With functional dependencies, a minimum cut on the listed projections determines the exact moment threshold once validity is known. The same question leads to joint loss profiles on rare events and signed products of degree counts on tables.
 
+Version 1 of the paper cites tag v1.0.0, whose Lean files cover finite steps of the proofs. Version 2 cites tag v2.0.0, which contains the complete statements.
+
 - Read [the statement map](PROOFS.md) for definitions, actual Lean hypotheses, and the theorem names for each result.
 - Follow [the replay instructions](VERIFY.md) for setup, release pins and what a pass means.
 - Inspect [Lean](lean/), [finite tests](checks/), [reference records](records/) and [file hashes](SHA256SUMS). No computational search is needed to establish the general statements.
