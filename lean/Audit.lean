@@ -17,6 +17,18 @@ import Orders
 import Contacts
 import Signed
 import Mixture
+import Schema
+import Models
+import Types
+import Cone
+import Moment
+import Joint
+import Least
+import Several
+import Program
+import Shannon
+import Powers
+import Exponents
 
 /-! Traverse the project dependency graph separately for every endpoint. -/
 open Lean
@@ -75,7 +87,49 @@ run_cmd do
                 ``Deviation.certify_forced,
                 ``Deviation.seven_forced,
                 ``Deviation.seven_exact,
-                ``Deviation.certified_fiber_power]
+                ``Deviation.certified_fiber_power,
+                ``Deviation.cost_isGreatest,
+                ``Deviation.level_incr,
+                ``Deviation.Model.s_incr,
+                ``Deviation.Model.reweight_H,
+                ``Deviation.typeLoss_limit,
+                ``Deviation.joint_type,
+                ``Deviation.cone_add,
+                ``Deviation.cone_convex,
+                ``Deviation.spike,
+                ``Deviation.valid_iff,
+                ``Deviation.nonneg_of_cost_zero,
+                ``Deviation.one_observation,
+                ``Deviation.tail_bounds,
+                ``Deviation.joint_losses,
+                ``Deviation.joint_losses_tables,
+                ``Deviation.least_formula,
+                ``Deviation.least_dual,
+                ``Deviation.convex_probability,
+                ``Deviation.price_formula,
+                ``Deviation.exists_mixture,
+                ``Deviation.several_observation,
+                ``Deviation.several_rate,
+                ``Deviation.max_failure,
+                ``Deviation.max_failure_moment,
+                ``Deviation.price_program,
+                ``Deviation.several_tail_bounds,
+                ``Deviation.Model.H_submodular,
+                ``Deviation.cone_submodular,
+                ``Deviation.unitMin_least,
+                ``Deviation.topCost_greatest,
+                ``Deviation.full_fibers,
+                ``Deviation.fibers_unbounded,
+                ``Deviation.regular_power,
+                ``Deviation.regular_approach,
+                ``Deviation.row_approach,
+                ``Deviation.nonpositive_exponent,
+                ``Deviation.nonnegative_exponent,
+                ``Deviation.pairTwo_exponent,
+                ``Deviation.pairTwo_regular,
+                ``Deviation.cross_power,
+                ``Deviation.validity_test,
+                ``Deviation.entropy_term_wins]
   let links := [
     (``Deviation.moment, ``Deviation.changed_bound),
     (``Deviation.moment, ``Deviation.layer_bound),
@@ -120,7 +174,30 @@ run_cmd do
     (``Deviation.seven_exact, ``Deviation.seven_forced),
     (``Deviation.certified_fiber_power, ``Deviation.certify_forced),
     (``Deviation.certified_fiber_power, ``Deviation.fiber_power),
-    (``Deviation.certified_fiber_power, ``Deviation.moment)]
+    (``Deviation.certified_fiber_power, ``Deviation.moment),
+    (``Deviation.one_observation, ``Deviation.moment),
+    (``Deviation.one_observation, ``Deviation.spike),
+    (``Deviation.one_observation, ``Deviation.exists_cost),
+    (``Deviation.tail_bounds, ``Deviation.spike),
+    (``Deviation.joint_losses, ``Deviation.realize),
+    (``Deviation.joint_losses, ``Deviation.regular_sequence),
+    (``Deviation.joint_losses_tables, ``Deviation.realize),
+    (``Deviation.least_formula, ``Deviation.parts_compact),
+    (``Deviation.least_dual, ``Deviation.separating_form),
+    (``Deviation.convex_probability, ``Deviation.convex_bound),
+    (``Deviation.several_observation, ``Deviation.exists_mixture),
+    (``Deviation.several_observation, ``Deviation.common_violation),
+    (``Deviation.several_rate, ``Deviation.common_violation),
+    (``Deviation.max_failure, ``Deviation.regular_sequence),
+    (``Deviation.several_tail_bounds, ``Deviation.spike),
+    (``Deviation.price_program, ``Deviation.price_valid),
+    (``Deviation.cone_submodular, ``Deviation.submodular),
+    (``Deviation.full_fibers, ``Deviation.one_observation),
+    (``Deviation.fibers_unbounded, ``Deviation.moment_unbounded),
+    (``Deviation.nonnegative_exponent, ``Deviation.cone_submodular),
+    (``Deviation.row_approach, ``Deviation.spike),
+    (``Deviation.regular_approach, ``Deviation.regular_sequence),
+    (``Deviation.validity_test, ``Deviation.one_observation)]
   let mut all : NameSet := {}
   let mut mods := #[]
   let mut count : Nat := 0
@@ -139,7 +216,7 @@ run_cmd do
       seen := seen.insert n
       let some idx := env.getModuleIdxFor? n | continue
       let mod := env.header.moduleNames[idx]!
-      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture].contains mod do continue
+      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents].contains mod do continue
       unless mods.contains mod do mods := mods.push mod
       unless all.contains n do
         all := all.insert n

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = (ROOT/"modules.txt").read_text().splitlines()
-TARGETS = set("""cross_entropy data_processing layer_bound certificate certify_cut transfer changed_bound observed_nonneg gibbs moment tail event_profile moment_forces_mean Rows.generated Rows.scheme Rows.rare_bound Rows.tail_witness Rows.moment_witness cut_addTop fiber_log fiber_power Pieces.generated Pieces.scheme Pieces.formula Pieces.counts Pieces.origin_loss Pieces.pair_scheme Pieces.pair_loss Pieces.event_size supply_pair supply_key supply_law gap_le local_attained order_bound order_attained Contact.all_obey Contact.relevant Contact.raw Contact.exact_contact Contact.union_bounds log_sum signed_test form_blend rigid simultaneous ordinary_sum certify_ordinary forced_sum certify_forced seven_forced seven_exact certified_fiber_power""".split())
+TARGETS = set("""cross_entropy data_processing layer_bound certificate certify_cut transfer changed_bound observed_nonneg gibbs moment tail event_profile moment_forces_mean Rows.generated Rows.scheme Rows.rare_bound Rows.tail_witness Rows.moment_witness cut_addTop fiber_log fiber_power Pieces.generated Pieces.scheme Pieces.formula Pieces.counts Pieces.origin_loss Pieces.pair_scheme Pieces.pair_loss Pieces.event_size supply_pair supply_key supply_law gap_le local_attained order_bound order_attained Contact.all_obey Contact.relevant Contact.raw Contact.exact_contact Contact.union_bounds log_sum signed_test form_blend rigid simultaneous ordinary_sum certify_ordinary forced_sum certify_forced seven_forced seven_exact certified_fiber_power cost_isGreatest level_incr Model.s_incr Model.reweight_H typeLoss_limit joint_type cone_add cone_convex spike valid_iff nonneg_of_cost_zero one_observation tail_bounds joint_losses joint_losses_tables least_formula least_dual convex_probability price_formula exists_mixture several_observation several_rate max_failure max_failure_moment price_program several_tail_bounds Model.H_submodular cone_submodular unitMin_least topCost_greatest full_fibers fibers_unbounded regular_power regular_approach row_approach nonpositive_exponent nonnegative_exponent pairTwo_exponent pairTwo_regular cross_power validity_test entropy_term_wins""".split())
 
 
 def need(condition, message):
@@ -20,7 +20,7 @@ def listing():
     files = {Path(name.replace(".", "/") + ".lean") for name in MODULES}
     actual = {path.relative_to(ROOT/"lean") for path in ROOT.rglob("*.lean")
               if not set(path.relative_to(ROOT).parts) & {".lake", ".git"}}
-    need(actual == files and len(files) == len(MODULES) == 21, "unexpected Lean input set")
+    need(actual == files and len(files) == len(MODULES) == 33, "unexpected Lean input set")
     for path in sorted(files):
         src = (ROOT/"lean"/path).read_text()
         need(not re.search(r"\b(sorry|admit|native_decide|unsafe|implemented_by|opaque|sorryAx)\b"
@@ -65,8 +65,8 @@ def main():
                      "endpoint set mismatch")
                 need(all(set(a.split(", ")) == {"propext", "Classical.choice", "Quot.sound"}
                          for n, a in audited), "axiom mismatch")
-                need("Checked 195 project declarations" in out, "dependency count mismatch")
-                need("Checked 44 required transitive dependencies" in out, "link mismatch")
+                need("Checked 589 project declarations" in out, "dependency count mismatch")
+                need("Checked 67 required transitive dependencies" in out, "link mismatch")
                 modules = re.search(r"project declarations in modules \[([^\]]+)\]", out)
                 need(modules and set(re.split(r",\s*", modules.group(1))) == set(MODULES[1:-1]),
                      "module dependency mismatch")

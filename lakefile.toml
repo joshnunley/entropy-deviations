@@ -88,5 +88,53 @@ name = "Mixture"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "Schema"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Models"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Types"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Cone"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Moment"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Joint"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Least"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Several"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Program"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Shannon"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Powers"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Exponents"
+srcDir = "lean"
+
+[[lean_lib]]
 name = "Audit"
 srcDir = "lean"

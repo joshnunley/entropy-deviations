@@ -2,6 +2,23 @@
 
 These section and equation numbers refer to *How often can an entropy inequality fail on one observation?* The Lean namespace is `Deviation`. All weights and coefficients in Lean are real. The Python cut procedure uses exact rational coefficients. Neither component decides the validity of general information inequalities.
 
+## Full statements in Lean
+
+Version 1.0.0 checked the finite steps described in the numbered sections below and left the limiting and separation arguments in writing. The modules in this table are newer and state the results of the paper in its own terms. Work on the remaining statements continues, and the numbered sections still describe what was written only at v1.0.0.
+
+[Schema](lean/Schema.lean) takes an arbitrary set of dependencies on a finite column set V, defines closure and the price (3) as a maximum over upward closed families, and proves that this price is the maximum of −F over increasing profiles with top value at most one. [Models](lean/Models.lean) defines a permitted law as a positive probability law on finitely many distinct rows which obey the dependencies. `Model.s` is the profile of losses at a row and `Model.H` the entropy profile. `Table` means the uniform law, `Regular` a quasi-uniform table, and `cone` in [Cone](lean/Cone.lean) is the closure of the positive multiples of entropy profiles.
+
+| Result | Lean theorem |
+|---|---|
+| Lemma 2 | `joint_type` with the multinomial estimates in [Types](lean/Types.lean). `cone_add` and `cone_convex` give the convex cone. |
+| Theorem 1 | `one_observation` for the three equivalent statements, `moment_unbounded`, `nonneg_of_cost_zero` and `tail_bounds` for (4), all in [Moment](lean/Moment.lean). The table with one exceptional row is `spike`. |
+| Theorem 3 | `joint_losses`, and `joint_losses_tables` for uniform tables with the stated numbers of rows, in [Joint](lean/Joint.lean). |
+| Equations (11)–(13) | `least_formula`, `least_dual` and `convex_probability` in [Least](lean/Least.lean). The least cost takes values in the extended reals. |
+| Theorem 4 | `price_formula`, `exists_mixture`, `several_observation`, `several_rate`, `max_failure` and `max_failure_moment` in [Several](lean/Several.lean). The finite linear program and the constant prefactor for individually valid forms are `price_program` and `several_tail_bounds` in [Program](lean/Program.lean). |
+| Theorem 5 | `full_fibers` and `fibers_unbounded` in [Powers](lean/Powers.lean), with `unitMin_least` and `topCost_greatest` for the two extrema in (15). |
+| After Theorem 5 | In [Exponents](lean/Exponents.lean), `regular_power`, `regular_approach` and `row_approach` show which tables reach each term. `nonnegative_exponent` and `nonpositive_exponent` treat powers of one sign, and `pairTwo_exponent`, `pairTwo_regular`, `cross_rows` and `cross_power` the grid example. `validity_test`, `entropy_term_wins` and `unitMin_smul` are the comparisons which decide validity. |
+| Submodularity | `cone_submodular` in [Shannon](lean/Shannon.lean). |
+
 ## 1. From a schema to the Lean predicates
 
 Work on the finite type Ω of distinct full observations in the support. A law `p` has nonnegative entries of sum one. In results requiring strict positivity this is imposed on Ω. Changed laws `q` can vanish. Lean gives the real logarithm at zero a totalized value. All expectation terms with this ambiguity have weight zero. The proofs take logarithmic identities only where their hypotheses hold.

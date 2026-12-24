@@ -19,6 +19,18 @@ compiling Orders
 compiling Contacts
 compiling Signed
 compiling Mixture
+compiling Schema
+compiling Models
+compiling Types
+compiling Cone
+compiling Moment
+compiling Joint
+compiling Least
+compiling Several
+compiling Program
+compiling Shannon
+compiling Powers
+compiling Exponents
 compiling Audit
 Deviation.cross_entropy depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.data_processing depends on axioms [propext, Classical.choice, Quot.sound]
@@ -73,7 +85,49 @@ Deviation.certify_forced depends on axioms [propext, Classical.choice, Quot.soun
 Deviation.seven_forced depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.seven_exact depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.certified_fiber_power depends on axioms [propext, Classical.choice, Quot.sound]
-Checked 195 project declarations in modules [Relative,
+Deviation.cost_isGreatest depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.level_incr depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.s_incr depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.reweight_H depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.typeLoss_limit depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.joint_type depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cone_add depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cone_convex depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.spike depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.valid_iff depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.nonneg_of_cost_zero depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.one_observation depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.tail_bounds depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.joint_losses depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.joint_losses_tables depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.least_formula depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.least_dual depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.convex_probability depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.price_formula depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.exists_mixture depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.several_observation depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.several_rate depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.max_failure depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.max_failure_moment depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.price_program depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.several_tail_bounds depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.H_submodular depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cone_submodular depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.unitMin_least depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.topCost_greatest depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.full_fibers depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fibers_unbounded depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.regular_power depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.regular_approach depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.row_approach depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.nonpositive_exponent depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.nonnegative_exponent depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pairTwo_exponent depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pairTwo_regular depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cross_power depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.validity_test depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.entropy_term_wins depends on axioms [propext, Classical.choice, Quot.sound]
+Checked 589 project declarations in modules [Relative,
  Fibers,
  Layer,
  Transfers,
@@ -91,8 +145,20 @@ Checked 195 project declarations in modules [Relative,
  Orders,
  Contacts,
  Signed,
- Mixture]
-Checked 44 required transitive dependencies
+ Mixture,
+ Schema,
+ Models,
+ Types,
+ Cone,
+ Moment,
+ Joint,
+ Least,
+ Several,
+ Program,
+ Shannon,
+ Powers,
+ Exponents]
+Checked 67 required transitive dependencies
 replaying Basics
 replaying Fibers
 replaying Relative
@@ -113,5 +179,17 @@ replaying Orders
 replaying Contacts
 replaying Signed
 replaying Mixture
+replaying Schema
+replaying Models
+replaying Types
+replaying Cone
+replaying Moment
+replaying Joint
+replaying Least
+replaying Several
+replaying Program
+replaying Shannon
+replaying Powers
+replaying Exponents
 replaying Audit
-PASS compiled and replayed 21 modules. Audited 53 endpoints.
+PASS compiled and replayed 33 modules. Audited 95 endpoints.
