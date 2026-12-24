@@ -203,7 +203,7 @@ theorem exists_mixture (h : MaxValid S F) :
     rw [e]
     simpa using main 0 (cone_zero S) d hd d1
 
-/-- **Theorem 4**, equation (14): the minimum exists and equals the supremum. -/
+/-- **Theorem 4**, equation (13): the minimum exists and equals the supremum. -/
 theorem price_formula (h : MaxValid S F) :
     IsLeast (mixtures S F) (price S F) ∧ IsLUB (violations S F) (price S F) := by
   obtain ⟨w, hw, val, le⟩ := exists_mixture h

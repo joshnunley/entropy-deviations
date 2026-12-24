@@ -43,6 +43,12 @@ import Degrees
 import Curves
 import Suppliers
 import Mesh
+import Rigidity
+import Binary
+import Boxes
+import Alphabets
+import Chain
+import Fresh
 
 /-! Traverse the project dependency graph separately for every endpoint. -/
 open Lean
@@ -176,6 +182,7 @@ run_cmd do
                 ``Deviation.four_least,
                 ``Deviation.four_occurs,
                 ``Deviation.four_classical,
+                ``Deviation.fifths_rows,
                 ``Deviation.coupled_eq,
                 ``Deviation.localRate_continuous,
                 ``Deviation.globalRate_continuous,
@@ -216,7 +223,52 @@ run_cmd do
                 ``Deviation.root_alone,
                 ``Deviation.separate_suppliers,
                 ``Deviation.diagonal_choice,
-                ``Deviation.uniform_curves]
+                ``Deviation.uniform_curves,
+                ``Deviation.negative_square,
+                ``Deviation.mean_abs,
+                ``Deviation.Model.support_negative,
+                ``Deviation.Model.support_abs,
+                ``Deviation.Model.support_rigid,
+                ``Deviation.Model.support_tail,
+                ``Deviation.Model.support_zero,
+                ``Deviation.polytope_bound,
+                ``Deviation.polytope_tail,
+                ``Deviation.polytope_zero,
+                ``Deviation.face_hull,
+                ``Deviation.polytope_rigid,
+                ``Deviation.constant_loss,
+                ``Deviation.forced_continuations,
+                ``Deviation.not_attained,
+                ``Deviation.pair_info,
+                ``Deviation.pair_probability,
+                ``Deviation.pair_mean,
+                ``Deviation.pair_abs,
+                ``Deviation.pairMean_limit,
+                ``Deviation.pairAbs_limit,
+                ``Deviation.biased_bit,
+                ``Deviation.leave_one_out,
+                ``Deviation.omit_words_prod,
+                ``Deviation.sum_roots,
+                ``Deviation.small_fibers,
+                ``Deviation.boxes_attain,
+                ``Deviation.single_row_rate,
+                ``Deviation.weighted_spike,
+                ``Deviation.joint_losses_within,
+                ``Deviation.one_column_laws,
+                ``Deviation.one_column_tables,
+                ``Deviation.one_column_bound,
+                ``Deviation.chain_upper,
+                ``Deviation.chain_link,
+                ``Deviation.chain_exact,
+                ``Deviation.table_conditional_entropy,
+                ``Deviation.table_conditional_information,
+                ``Deviation.table_pair,
+                ``Deviation.table_zhang_yeung,
+                ``Deviation.kernel_entropy,
+                ``Deviation.fresh_sum,
+                ``Deviation.fresh_mem,
+                ``Deviation.valid_fresh,
+                ``Deviation.fresh_test]
   let links := [
     (``Deviation.moment, ``Deviation.changed_bound),
     (``Deviation.moment, ``Deviation.layer_bound),
@@ -306,7 +358,25 @@ run_cmd do
     (``Deviation.curve_union, ``Deviation.order_cover),
     (``Deviation.uniform_curves, ``Deviation.degree_profiles),
     (``Deviation.uniform_curves, ``Deviation.Model.curve_lipschitz),
-    (``Deviation.uniform_curves, ``Deviation.diagonal_choice)]
+    (``Deviation.uniform_curves, ``Deviation.diagonal_choice),
+    (``Deviation.Model.support_abs, ``Deviation.moment),
+    (``Deviation.polytope_tail, ``Deviation.Model.support_tail),
+    (``Deviation.polytope_rigid, ``Deviation.face_hull),
+    (``Deviation.forced_continuations, ``Deviation.polytope_rigid),
+    (``Deviation.not_attained, ``Deviation.forced_continuations),
+    (``Deviation.small_fibers, ``Deviation.omit_words_prod),
+    (``Deviation.omit_words_prod, ``Deviation.leave_one_out),
+    (``Deviation.boxes_attain, ``Deviation.omitCol_card),
+    (``Deviation.joint_losses_within, ``Deviation.weighted_spike),
+    (``Deviation.joint_losses_within, ``Deviation.events_split),
+    (``Deviation.joint_losses, ``Deviation.product_event),
+    (``Deviation.one_column_laws, ``Deviation.joint_losses_within),
+    (``Deviation.chain_exact, ``Deviation.chain_upper),
+    (``Deviation.chain_exact, ``Deviation.chain_event),
+    (``Deviation.table_pair, ``Deviation.chain_exact),
+    (``Deviation.table_conditional_information, ``Deviation.chain_exact),
+    (``Deviation.table_zhang_yeung, ``Deviation.zhang_yeung),
+    (``Deviation.fresh_test, ``Deviation.valid_fresh)]
   let mut all : NameSet := {}
   let mut mods := #[]
   let mut count : Nat := 0
@@ -325,7 +395,7 @@ run_cmd do
       seen := seen.insert n
       let some idx := env.getModuleIdxFor? n | continue
       let mod := env.header.moduleNames[idx]!
-      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents, `Flow, `Listed, `Copy, `Examples, `SixRows, `Vectors, `Coupled, `Statistics, `Extract, `Union, `Degrees, `Curves, `Suppliers, `Mesh].contains mod do continue
+      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents, `Flow, `Listed, `Copy, `Examples, `SixRows, `Vectors, `Coupled, `Statistics, `Extract, `Union, `Degrees, `Curves, `Suppliers, `Mesh, `Rigidity, `Binary, `Boxes, `Alphabets, `Chain, `Fresh].contains mod do continue
       unless mods.contains mod do mods := mods.push mod
       unless all.contains n do
         all := all.insert n

@@ -192,5 +192,29 @@ name = "Mesh"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "Rigidity"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Binary"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Boxes"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Alphabets"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Chain"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Fresh"
+srcDir = "lean"
+
+[[lean_lib]]
 name = "Audit"
 srcDir = "lean"

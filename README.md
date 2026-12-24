@@ -2,7 +2,7 @@
 
 Verification for *How often can an entropy inequality fail on one observation?* The paper asks how often the observed negative log probabilities violate a linear inequality valid in expectation. With functional dependencies, a minimum cut on the listed projections determines the exact moment threshold once validity is known. The same question leads to joint loss profiles on rare events and signed products of degree counts on tables.
 
-- Read [the statement map](PROOFS.md) for definitions, actual Lean hypotheses, and the parts proved in writing.
+- Read [the statement map](PROOFS.md) for definitions, actual Lean hypotheses, and the theorem names for each result.
 - Follow [the replay instructions](VERIFY.md) for setup, release pins and what a pass means.
 - Inspect [Lean](lean/), [finite tests](checks/), [reference records](records/) and [file hashes](SHA256SUMS). No computational search is needed to establish the general statements.
 
@@ -34,4 +34,6 @@ The outputs are 1 and 0. Bits 1 and 2 identify the two columns. Without dependen
 
 The [forced-top example](PROOFS.md) in the statement map uses just 7 H(X,Y). With `force_top=True` the signed price is −7. The entropy term is −6, so the optimal power of table size is one. The cut and the entropy tests have different roles.
 
-OpenAI Codex (GPT-6) prepared this companion and developed arguments under the author's direction. Its proofs cover substantial finite steps. Claude (Anthropic) is extending the Lean proof to the complete statements, working from those written proofs. Theorems 1 and 3 to 6, Lemma 2, Corollaries 7 and 8, Section 3 and the Zhang–Yeung inequality are done, as listed under [full statements](PROOFS.md#full-statements-in-lean). The remaining parts still require reading the paper.
+Every theorem, corollary, lemma and worked example of the paper is proved in Lean, as listed under [full statements](PROOFS.md#full-statements-in-lean). Running times, a hardness remark conditional on an external preprint and comparisons with the literature are not formalized.
+
+OpenAI Codex (GPT-6) developed the arguments and prepared this companion under the author's direction. Claude (Anthropic) formalized the complete statements in Lean (32 of 53 modules), working from written proofs by OpenAI Codex, which also wrote the remaining modules.

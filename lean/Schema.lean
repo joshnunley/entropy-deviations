@@ -156,7 +156,7 @@ def families (S : Schema V) : Finset (Finset (Finset V)) := univ.filter (UpFamil
 theorem families_nonempty (S : Schema V) : (families S).Nonempty :=
   ⟨∅, mem_filter.mpr ⟨mem_univ _, upFamily_empty S⟩⟩
 
-/-- Equation (3). -/
+/-- Equation (1). -/
 def cost (S : Schema V) (a : Finset V → ℝ) : ℝ :=
   (families S).sup' (families_nonempty S) (gain S a)
 
@@ -238,7 +238,7 @@ theorem Incr.smul {d : Finset V → ℝ} (h : Incr S d) {c : ℝ} (hc : 0 ≤ c)
   ⟨by simp [h.zero], fun _ _ s => mul_le_mul_of_nonneg_left (h.mono s) hc,
     fun A => by simp [h.flat]⟩
 
-/-- Equation (6). -/
+/-- Equation (4). -/
 theorem layers {d : Finset V → ℝ} (h : Incr S d) (a : Finset V → ℝ) :
     -form a d ≤ cost S a * d univ := by
   rw [← form_push (S := S) a d h.flat]

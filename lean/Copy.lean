@@ -202,7 +202,7 @@ theorem five_columns {Ω α : Type} [Fintype Ω] {p : Ω → ℝ} (hp : Law p) (
     (by decide) (by decide)
   linarith
 
-/-- The coefficients of the Zhang–Yeung form (10), with the columns
+/-- The coefficients of the Zhang–Yeung form (6), with the columns
 `A, B, C, D` numbered from zero. -/
 def zyInt (A : Finset (Fin 4)) : ℤ :=
   if A = {2, 3} ∨ A = {0, 2} ∨ A = {0, 3} then 3
@@ -240,7 +240,7 @@ theorem form_zy (h : Finset (Fin 4) → ℝ) : form zy h =
   push_cast
   ring
 
-/-- Equation (10): the form in terms of mutual informations. -/
+/-- Equation (6): the form in terms of mutual informations. -/
 theorem zy_information (h : Finset (Fin 4) → ℝ) : form zy h =
     (h {0} + h {1} - h {0, 1}) + (h {0} + h {2, 3} - h {0, 2, 3}) +
       3 * (h {0, 2} + h {0, 3} - h {0, 2, 3} - h {0}) +

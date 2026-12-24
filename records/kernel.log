@@ -45,6 +45,12 @@ compiling Degrees
 compiling Curves
 compiling Suppliers
 compiling Mesh
+compiling Rigidity
+compiling Binary
+compiling Boxes
+compiling Alphabets
+compiling Chain
+compiling Fresh
 compiling Audit
 Deviation.cross_entropy depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.data_processing depends on axioms [propext, Classical.choice, Quot.sound]
@@ -173,6 +179,7 @@ Deviation.four_submodular depends on axioms [propext, Classical.choice, Quot.sou
 Deviation.four_least depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.four_occurs depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.four_classical depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fifths_rows depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.coupled_eq depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.localRate_continuous depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.globalRate_continuous depends on axioms [propext, Classical.choice, Quot.sound]
@@ -214,7 +221,52 @@ Deviation.root_alone depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.separate_suppliers depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.diagonal_choice depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.uniform_curves depends on axioms [propext, Classical.choice, Quot.sound]
-Checked 1055 project declarations in modules [Relative,
+Deviation.negative_square depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.mean_abs depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.support_negative depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.support_abs depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.support_rigid depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.support_tail depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Model.support_zero depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.polytope_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.polytope_tail depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.polytope_zero depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.face_hull depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.polytope_rigid depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.constant_loss depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.forced_continuations depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.not_attained depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pair_info depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pair_probability depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pair_mean depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pair_abs depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pairMean_limit depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.pairAbs_limit depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.biased_bit depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.leave_one_out depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.omit_words_prod depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.sum_roots depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.small_fibers depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.boxes_attain depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.single_row_rate depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.weighted_spike depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.joint_losses_within depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.one_column_laws depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.one_column_tables depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.one_column_bound depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.chain_upper depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.chain_link depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.chain_exact depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.table_conditional_entropy depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.table_conditional_information depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.table_pair depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.table_zhang_yeung depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.kernel_entropy depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fresh_sum depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fresh_mem depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.valid_fresh depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fresh_test depends on axioms [propext, Classical.choice, Quot.sound]
+Checked 1275 project declarations in modules [Relative,
  Fibers,
  Layer,
  Transfers,
@@ -258,8 +310,14 @@ Checked 1055 project declarations in modules [Relative,
  Degrees,
  Curves,
  Suppliers,
- Mesh]
-Checked 89 required transitive dependencies
+ Mesh,
+ Rigidity,
+ Binary,
+ Boxes,
+ Alphabets,
+ Chain,
+ Fresh]
+Checked 107 required transitive dependencies
 replaying Basics
 replaying Fibers
 replaying Relative
@@ -306,5 +364,11 @@ replaying Degrees
 replaying Curves
 replaying Suppliers
 replaying Mesh
+replaying Rigidity
+replaying Binary
+replaying Boxes
+replaying Alphabets
+replaying Chain
+replaying Fresh
 replaying Audit
-PASS compiled and replayed 47 modules. Audited 168 endpoints.
+PASS compiled and replayed 53 modules. Audited 214 endpoints.

@@ -80,7 +80,7 @@ theorem Valid.on (h : Valid S a) (M : Model S) :
   rw [e]
   simpa only [← M.reweight_H q hq] using h (M.reweight q hq)
 
-/-- Equation (7): the cost of a change of law. -/
+/-- Equation (5): the cost of a change of law. -/
 theorem change_cost (h : Valid S a) (M : Model S) {q : M.Ω → ℝ} (hq : Law q) :
     -expect q (fun x => form a (M.s x)) ≤ cost S a * divergence q M.p id := by
   have b := changed_bound M.scheme M.law M.pos (cut_cost S a) hq (h.on M q hq)
@@ -205,7 +205,7 @@ def supTables (S : Schema V) (a : Finset V → ℝ) (t : ℝ) : ℝ :=
 def supLaws (S : Schema V) (a : Finset V → ℝ) (t : ℝ) : ℝ :=
   sSup {r | ∃ M : Model S, r = M.prob fun x => form a (M.s x) ≤ -t}
 
-/-- **Theorem 1**, the tail bounds (4). -/
+/-- **Theorem 1**, the tail bounds (2). -/
 theorem tail_bounds (h : Valid S a) (hc : 0 < cost S a) :
     ∃ C > 0, ∀ t > 0, C * exp (-t / cost S a) ≤ supTables S a t ∧
       supTables S a t ≤ supLaws S a t ∧ supLaws S a t ≤ exp (-t / cost S a) := by

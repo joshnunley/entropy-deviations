@@ -41,7 +41,7 @@ theorem parts_compact (v : Finset V → ℝ) : IsCompact {h | h ∈ cone S ∧ I
   rintro h ⟨hh, hd⟩
   exact ⟨fun A => (cone_incr hh).nonneg A, fun A => sub_nonneg.mp (hd.nonneg A)⟩
 
-/-- Equation (11). -/
+/-- Equation (10). -/
 theorem least_formula (hv : Incr S v) :
     ∃ m, IsGreatest {x | ∃ h ∈ cone S, Incr S (v - h) ∧ x = h univ} m ∧
       IsLeast (rates S v) (v univ - m) ∧ least S v = ((v univ - m : ℝ) : EReal) := by
@@ -161,7 +161,7 @@ theorem valid_zero (S : Schema V) : Valid S 0 := fun M => by simp [form]
 theorem cost_zero (S : Schema V) : cost S 0 = 0 := by
   simpa using cost_smul (S := S) 0 (le_refl (0 : ℝ))
 
-/-- Equation (12), the dual formula, valid for every vector. -/
+/-- Equation (11), the dual formula, valid for every vector. -/
 theorem least_dual (v : Finset V → ℝ) :
     least S v = ⨆ a : {a : Finset V → ℝ // Valid S a ∧ cost S a ≤ 1},
       ((-form a.1 v : ℝ) : EReal) := by
@@ -191,7 +191,7 @@ theorem convex_bound {T : Set (Finset V → ℝ)} (hT : Convex ℝ T) (M : Model
     rw [this]
     exact (exp_pos _).le
   have hq := event_law M.law E (M.mass_pos ne)
-  obtain ⟨N, d, hd, top, split⟩ := event_split M ne
+  obtain ⟨N, _, d, hd, top, split⟩ := event_split M ne
   have mean : (N.H + d) ∈ T := by
     have e : N.H + d = ∑ x ∈ E, restrictLaw M.p E x • M.s x := by
       funext A
@@ -215,7 +215,7 @@ theorem least_nonneg (v : Finset V → ℝ) : 0 ≤ least S v := by
   rintro _ ⟨r, hr, rfl⟩
   exact EReal.coe_nonneg.mpr (rates_nonneg hr)
 
-/-- Equation (13). -/
+/-- Equation (12). -/
 theorem convex_probability {T : Set (Finset V → ℝ)} (hT : Convex ℝ T) (M : Model S) :
     ENNReal.ofReal (M.prob fun x => M.s x ∈ T) ≤ EReal.exp (-⨅ v ∈ T, least S v) := by
   have nn : 0 ≤ ⨅ v ∈ T, least S v := le_iInf₂ fun v _ => least_nonneg v

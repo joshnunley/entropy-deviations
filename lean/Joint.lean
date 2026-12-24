@@ -17,7 +17,7 @@ def Model.mass (M : Model S) (E : Finset M.Ω) : ℝ := ∑ x ∈ E, M.p x
 theorem Model.mass_pos (M : Model S) {E : Finset M.Ω} (h : E.Nonempty) : 0 < M.mass E :=
   sum_pos (fun x _ => M.pos x) h
 
-/-- Equation (5): a change of law splits the mean losses into the entropy
+/-- Equation (3): a change of law splits the mean losses into the entropy
 profile of the new law and an increasing profile. -/
 theorem change_split (M : Model S) {q : M.Ω → ℝ} (hq : Law q) :
     ∃ d, Incr S d ∧ d univ = divergence q M.p id ∧
@@ -35,11 +35,12 @@ theorem change_split (M : Model S) {q : M.Ω → ℝ} (hq : Law q) :
 
 /-- The same for conditioning on an event. -/
 theorem event_split (M : Model S) {E : Finset M.Ω} (h : E.Nonempty) :
-    ∃ N : Model S, ∃ d, Incr S d ∧ d univ = -log (M.mass E) ∧
-      ∀ A, expect (restrictLaw M.p E) (fun x => M.s x A) = N.H A + d A := by
+    ∃ N : Model S, (∀ A, N.H A = entropy (restrictLaw M.p E) (M.key A)) ∧
+      ∃ d, Incr S d ∧ d univ = -log (M.mass E) ∧
+        ∀ A, expect (restrictLaw M.p E) (fun x => M.s x A) = N.H A + d A := by
   have hq := event_law M.law E (M.mass_pos h)
   obtain ⟨d, hd, t, e⟩ := change_split M hq
-  exact ⟨_, d, hd, t.trans (event_cost M.law M.pos E (M.mass_pos h)), e⟩
+  exact ⟨_, M.reweight_H _ hq, d, hd, t.trans (event_cost M.law M.pos E (M.mass_pos h)), e⟩
 
 theorem restrict_mean_near (M : Model S) {E : Finset M.Ω} (h : E.Nonempty) {f : M.Ω → ℝ}
     {c e : ℝ} (b : ∀ x ∈ E, |f x - c| ≤ e) : |expect (restrictLaw M.p E) f - c| ≤ e := by
@@ -66,10 +67,16 @@ def Occurs (S : Schema V) (v : Finset V → ℝ) (r : ℝ) : Prop :=
     Tendsto (fun n : ℕ => -log ((P n).mass (E n)) / n) atTop (𝓝 r) ∧
     ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ x ∈ E n, ‖(n : ℝ)⁻¹ • (P n).s x - v‖ ≤ ε
 
-theorem occurs_split {v : Finset V → ℝ} {r : ℝ} (h : Occurs S v r) :
-    ∃ g ∈ cone S, ∃ d, Incr S d ∧ v = g + d ∧ d univ = r := by
-  obtain ⟨P, E, ne, rate, unif⟩ := h
-  choose N d hd top split using fun n => event_split (P n) (ne n)
+/-- The splitting of the limit. Its first part is a limit of normalized
+entropies of the conditioned laws along a subsequence. -/
+theorem events_split {v : Finset V → ℝ} {r : ℝ} {P : ℕ → Model S} {E : ∀ n, Finset (P n).Ω}
+    (ne : ∀ n, (E n).Nonempty)
+    (rate : Tendsto (fun n : ℕ => -log ((P n).mass (E n)) / n) atTop (𝓝 r))
+    (unif : ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ x ∈ E n, ‖(n : ℝ)⁻¹ • (P n).s x - v‖ ≤ ε) :
+    ∃ g ∈ cone S, (∃ d, Incr S d ∧ v = g + d ∧ d univ = r) ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      ∀ A, Tendsto (fun k => ((φ k : ℕ) : ℝ)⁻¹ *
+        entropy (restrictLaw (P (φ k)).p (E (φ k))) ((P (φ k)).key A)) atTop (𝓝 (g A)) := by
+  choose N hN d hd top split using fun n => event_split (P n) (ne n)
   let g : ℕ → Finset V → ℝ := fun n => (n : ℝ)⁻¹ • (N n).H
   let e : ℕ → Finset V → ℝ := fun n => (n : ℝ)⁻¹ • d n
   have lim : Tendsto (fun n => g n + e n) atTop (𝓝 v) := by
@@ -100,11 +107,18 @@ theorem occurs_split {v : Finset V → ℝ} {r : ℝ} (h : Occurs S v r) :
     refine ((lim.comp mono.tendsto_atTop).sub conv).congr fun n => ?_
     simp
   refine ⟨w, (cone_closed S).mem_of_tendsto conv (Eventually.of_forall fun n => gmem _),
-    v - w, (isClosed_incr S).mem_of_tendsto conv2 (Eventually.of_forall fun n => einc _),
-    by simp, ?_⟩
+    ⟨v - w, (isClosed_incr S).mem_of_tendsto conv2 (Eventually.of_forall fun n => einc _),
+      by simp, ?_⟩, φ, mono, fun A => (tendsto_pi_nhds.mp conv A).congr fun k =>
+        congrArg (((φ k : ℕ) : ℝ)⁻¹ * ·) (hN (φ k) A)⟩
   refine tendsto_nhds_unique (tendsto_pi_nhds.mp conv2 univ)
     ((rate.comp mono.tendsto_atTop).congr fun n => ?_)
   simp [e, top, div_eq_inv_mul]
+
+theorem occurs_split {v : Finset V → ℝ} {r : ℝ} (h : Occurs S v r) :
+    ∃ g ∈ cone S, ∃ d, Incr S d ∧ v = g + d ∧ d univ = r := by
+  obtain ⟨P, E, ne, rate, unif⟩ := h
+  obtain ⟨g, hg, d, _⟩ := events_split ne rate unif
+  exact ⟨g, hg, d⟩
 
 theorem near_limit {u : ℕ → ℝ} {c e : ℝ} (h : ∀ n : ℕ, |u n - n * c| ≤ e) :
     Tendsto (fun n : ℕ => (n : ℝ)⁻¹ * u n) atTop (𝓝 c) := by
@@ -132,18 +146,16 @@ theorem slice_sum {A B : Type} [Fintype A] (b : B) (f : A × B → ℝ) :
 theorem slice_card {A B : Type} [Fintype A] (b : B) :
     (slice b : Finset (A × B)).card = Fintype.card A := (card_map _).trans card_univ
 
-/-- **Theorem 3**, realization. Every decomposition is attained by uniform
-tables of `exp (n v_V + o(n))` rows, of which `exp (n h_V + o(n))` are in
-the event. -/
-theorem realize {h d : Finset V → ℝ} (hh : h ∈ cone S) (hd : Incr S d) :
-    ∃ (P : ℕ → Model S) (E : ∀ n, Finset (P n).Ω), (∀ n, (P n).Table) ∧
-      (∀ n, (E n).Nonempty) ∧
-      Tendsto (fun n : ℕ => -log ((P n).mass (E n)) / n) atTop (𝓝 (d univ)) ∧
-      (∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ x ∈ E n, ‖(n : ℝ)⁻¹ • (P n).s x - (h + d)‖ ≤ ε) ∧
-      Tendsto (fun n : ℕ => log (Fintype.card (P n).Ω) / n) atTop (𝓝 ((h + d) univ)) ∧
+/-- In the product of regular tables and laws with one distinguished row,
+the rows over the distinguished one form an event with the summed losses. -/
+theorem product_event {h d : Finset V → ℝ} {T N : ℕ → Model S} (reg : ∀ n, (T n).Regular)
+    (lim : Tendsto (fun n : ℕ => (n : ℝ)⁻¹ • (T n).H) atTop (𝓝 h)) {x : ∀ n, (N n).Ω} {e : ℝ}
+    (near : ∀ (n : ℕ) A, |(N n).s (x n) A - n * d A| ≤ e) :
+    ∃ E : ∀ n, Finset ((T n).prod (N n)).Ω, (∀ n, (E n).Nonempty) ∧
+      Tendsto (fun n : ℕ => -log (((T n).prod (N n)).mass (E n)) / n) atTop (𝓝 (d univ)) ∧
+      (∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ z ∈ E n,
+        ‖(n : ℝ)⁻¹ • ((T n).prod (N n)).s z - (h + d)‖ ≤ ε) ∧
       Tendsto (fun n : ℕ => log ((E n).card) / n) atTop (𝓝 (h univ)) := by
-  obtain ⟨T, reg, lim⟩ := regular_sequence hh
-  choose N x tab near using fun n : ℕ => spike (hd.smul (Nat.cast_nonneg (α := ℝ) n))
   let P : ℕ → Model S := fun n => (T n).prod (N n)
   let E : ∀ n, Finset (P n).Ω := fun n => (slice (x n) : Finset ((T n).Ω × (N n).Ω))
   have part (A : Finset V) :
@@ -159,27 +171,48 @@ theorem realize {h d : Finset V → ℝ} (hh : h ∈ cone S) (hd : Incr S d) :
     refine (lim.add (tendsto_pi_nhds.mpr part)).congr fun n => ?_
     funext A
     simp [mul_add]
-  have ptab (n : ℕ) : (P n).Table := (reg n).1.prod (tab n)
-  refine ⟨P, E, ptab, ne, ?_, ?_, ?_, ?_⟩
+  refine ⟨E, ne, ?_, ?_, ?_⟩
   · refine (part univ).congr fun n => ?_
     have m : (P n).mass (E n) = (N n).p (x n) := by
       refine (slice_sum (x n) (P n).p).trans ?_
       change ∑ y, (T n).p y * (N n).p (x n) = _
       rw [← sum_mul, (T n).law.total, one_mul]
+    change _ = -log ((P n).mass (E n)) / n
     rw [m, (N n).s_univ, div_eq_inv_mul]
   · intro ε he
     filter_upwards [Metric.tendsto_nhds.mp all ε he] with n hn z hz
+    change ‖(n : ℝ)⁻¹ • (P n).s z - (h + d)‖ ≤ ε
     rw [loss n z hz, ← dist_eq_norm]
     exact hn.le
-  · refine (tendsto_pi_nhds.mp all univ).congr fun n => ?_
-    obtain ⟨z, hz⟩ := ne n
-    rw [← loss n z hz, Pi.smul_apply, (ptab n).s_univ, smul_eq_mul, div_eq_inv_mul]
   · refine (tendsto_pi_nhds.mp lim univ).congr fun n => ?_
     have c : (E n).card = Fintype.card (T n).Ω := slice_card (x n)
     obtain ⟨y⟩ : Nonempty (T n).Ω := inferInstance
     rw [c, ← (reg n).1.s_univ y, (reg n).s_eq, Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
 
-/-- **Theorem 3**: the pairs that occur are exactly the sums (10). -/
+/-- **Theorem 3**, realization. Every decomposition is attained by uniform
+tables of `exp (n v_V + o(n))` rows, of which `exp (n h_V + o(n))` are in
+the event. -/
+theorem realize {h d : Finset V → ℝ} (hh : h ∈ cone S) (hd : Incr S d) :
+    ∃ (P : ℕ → Model S) (E : ∀ n, Finset (P n).Ω), (∀ n, (P n).Table) ∧
+      (∀ n, (E n).Nonempty) ∧
+      Tendsto (fun n : ℕ => -log ((P n).mass (E n)) / n) atTop (𝓝 (d univ)) ∧
+      (∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ x ∈ E n, ‖(n : ℝ)⁻¹ • (P n).s x - (h + d)‖ ≤ ε) ∧
+      Tendsto (fun n : ℕ => log (Fintype.card (P n).Ω) / n) atTop (𝓝 ((h + d) univ)) ∧
+      Tendsto (fun n : ℕ => log ((E n).card) / n) atTop (𝓝 (h univ)) := by
+  obtain ⟨T, reg, lim⟩ := regular_sequence hh
+  choose N x tab near using fun n : ℕ => spike (hd.smul (Nat.cast_nonneg (α := ℝ) n))
+  obtain ⟨E, ne, rate, unif, size⟩ := product_event reg lim (x := x) near
+  have ptab (n : ℕ) : ((T n).prod (N n)).Table := (reg n).1.prod (tab n)
+  refine ⟨_, E, ptab, ne, rate, unif, ?_, size⟩
+  refine Metric.tendsto_nhds.mpr fun ε he => ?_
+  filter_upwards [unif (ε / 2) (half_pos he)] with n hn
+  obtain ⟨z, hz⟩ := ne n
+  have b := (norm_le_pi_norm _ univ).trans (hn z hz)
+  rw [Pi.sub_apply, Pi.smul_apply, (ptab n).s_univ, smul_eq_mul, ← div_eq_inv_mul] at b
+  rw [Real.dist_eq]
+  exact lt_of_le_of_lt b (half_lt_self he)
+
+/-- **Theorem 3**: the pairs that occur are exactly the sums (8). -/
 theorem joint_losses (v : Finset V → ℝ) (r : ℝ) :
     Occurs S v r ↔ ∃ h ∈ cone S, ∃ d, Incr S d ∧ v = h + d ∧ d univ = r := by
   refine ⟨occurs_split, ?_⟩

@@ -5,7 +5,7 @@ import Powers
 set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
-open Finset Real
+open Finset Real Filter Topology
 namespace Deviation
 
 /-! ### Two least costs -/
@@ -61,6 +61,24 @@ theorem fifths_rate : IsLeast (rates ∅ fifths) (3 / 5) := by
     linarith
 
 theorem fifths_least : least ∅ fifths = ((3 / 5 : ℝ) : EReal) := least_eq fifths_rate
+
+/-- The event can have `exp (2n/5 + o(n))` rows of a uniform table. -/
+theorem fifths_rows : ∃ (P : ℕ → Model (∅ : Schema (Fin 2))) (E : ∀ n, Finset (P n).Ω),
+    (∀ n, (P n).Table) ∧ (∀ n, (E n).Nonempty) ∧
+      Tendsto (fun n : ℕ => -log ((P n).mass (E n)) / n) atTop (𝓝 (3 / 5)) ∧
+      (∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ x ∈ E n, ‖(n : ℝ)⁻¹ • (P n).s x - fifths‖ ≤ ε) ∧
+      Tendsto (fun n : ℕ => log ((E n).card) / n) atTop (𝓝 (2 / 5)) := by
+  obtain ⟨h, hh, d, hd, e, t⟩ := fifths_rate.1
+  obtain ⟨P, E, tab, ne, rate, unif, _, size⟩ := realize hh hd
+  have f : fifths univ = 1 := (if_neg (by decide)).trans (if_pos rfl)
+  have u : h univ = 2 / 5 := by
+    have := congrFun e univ
+    rw [f, Pi.add_apply, t] at this
+    linarith
+  rw [t] at rate
+  rw [u] at size
+  rw [← e] at unif
+  exact ⟨P, E, tab, ne, rate, unif, size⟩
 
 /-- An increasing submodular vector which is not an entropy profile. -/
 def fourInt (A : Finset (Fin 4)) : ℤ :=

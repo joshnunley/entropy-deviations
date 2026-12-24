@@ -97,7 +97,7 @@ theorem realize_degrees {K : Type} [Fintype K] {C : K → Finset V} (hC : ∀ k,
 section profiles
 variable {I J L : Type} [Fintype I] [Fintype J] [Fintype L]
 
-/-- The data (17) are limits along tables with an exponential size bound:
+/-- The data (16) are limits along tables with an exponential size bound:
 the size of a nonempty event, local degrees uniformly on the event, global
 statistics, and upper budgets for the limits superior of further ones. -/
 def Realizes (S : Schema V) (l : I → Local V) (g : J → Global V) (u : L → Global V) (e : ℝ)

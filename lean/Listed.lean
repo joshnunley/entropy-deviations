@@ -92,7 +92,7 @@ theorem gain_spread {U : Finset (Term S a)} (hU : Up U) :
   ext C
   simp [spread_listed hU]
 
-/-- Only the listed sets are needed for the price (3). -/
+/-- Only the listed sets are needed for the price (1). -/
 theorem cost_listed (S : Schema V) (a : Finset V → ℝ) : cost S a = closureMax (heft S a) := by
   obtain ⟨⟨W, hW, eW⟩, up⟩ := closureMax_greatest (heft S a)
   refine le_antisymm (cost_le fun U hU => ?_) ?_
@@ -304,7 +304,7 @@ theorem comb_loss {M : ℕ} (hM : 1 ≤ M) (A : Finset V) :
       mul_le_mul_of_nonneg_left (by nlinarith) (by positivity)
     nlinarith
 
-/-- Equation (8) for the small table read off from a minimum cut. Its size
+/-- The losses for the small table read off from a minimum cut. Its size
 is one plus `M` for every maximal omitted set, and the observed form at the
 exceptional row is at most `-c log m + (∑|a|) log k`. -/
 theorem cut_table {U : Finset (Term S a)} (hU : Up U) (n : U.Nonempty) {M : ℕ} (hM : 1 ≤ M) :
