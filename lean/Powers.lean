@@ -166,6 +166,10 @@ theorem bit_H {D : Finset V} (hD : Closed S D) (ne : D ≠ univ) (A : Finset V) 
 /-- The profile of a shared bit in units of its entropy. -/
 def share (D A : Finset V) : ℝ := if A ⊆ D then 0 else 1
 
+theorem share_in {D A : Finset V} (h : A ⊆ D) : share D A = 0 := if_pos h
+
+theorem share_out {D A : Finset V} (h : ¬A ⊆ D) : share D A = 1 := if_neg h
+
 theorem share_mem {D : Finset V} (hD : Closed S D) (ne : D ≠ univ) : share D ∈ cone S := by
   have h := scaled_mem (bit hD ne) (inv_pos.mpr (Real.log_pos one_lt_two))
   convert h using 1

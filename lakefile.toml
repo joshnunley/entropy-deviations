@@ -136,5 +136,29 @@ name = "Exponents"
 srcDir = "lean"
 
 [[lean_lib]]
+name = "Flow"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Listed"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Copy"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Examples"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "SixRows"
+srcDir = "lean"
+
+[[lean_lib]]
+name = "Vectors"
+srcDir = "lean"
+
+[[lean_lib]]
 name = "Audit"
 srcDir = "lean"

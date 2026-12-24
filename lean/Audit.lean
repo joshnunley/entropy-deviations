@@ -29,6 +29,12 @@ import Program
 import Shannon
 import Powers
 import Exponents
+import Flow
+import Listed
+import Copy
+import Examples
+import SixRows
+import Vectors
 
 /-! Traverse the project dependency graph separately for every endpoint. -/
 open Lean
@@ -129,7 +135,39 @@ run_cmd do
                 ``Deviation.pairTwo_regular,
                 ``Deviation.cross_power,
                 ``Deviation.validity_test,
-                ``Deviation.entropy_term_wins]
+                ``Deviation.entropy_term_wins,
+                ``Deviation.max_flow_certifies,
+                ``Deviation.exact_certificate,
+                ``Deviation.min_cut_up,
+                ``Deviation.min_cut_selects,
+                ``Deviation.Flow.unused,
+                ``Deviation.cost_listed,
+                ``Deviation.cost_cut,
+                ``Deviation.cut_selection,
+                ``Deviation.flow_certificate,
+                ``Deviation.exists_certificate,
+                ``Deviation.tops_cover,
+                ``Deviation.cut_table,
+                ``Deviation.binary_loss,
+                ``Deviation.twin_joint,
+                ``Deviation.zhang_yeung,
+                ``Deviation.zy_information,
+                ``Deviation.cost_condInfo,
+                ``Deviation.cost_info,
+                ``Deviation.info_loss,
+                ``Deviation.zyLeft_values,
+                ``Deviation.zyLeft_total,
+                ``Deviation.zy_negative_total,
+                ``Deviation.cost_zy,
+                ``Deviation.zy_moment,
+                ``Deviation.zy_tops,
+                ``Deviation.six_critical,
+                ``Deviation.six_above,
+                ``Deviation.fifths_least,
+                ``Deviation.four_submodular,
+                ``Deviation.four_least,
+                ``Deviation.four_occurs,
+                ``Deviation.four_classical]
   let links := [
     (``Deviation.moment, ``Deviation.changed_bound),
     (``Deviation.moment, ``Deviation.layer_bound),
@@ -197,7 +235,15 @@ run_cmd do
     (``Deviation.nonnegative_exponent, ``Deviation.cone_submodular),
     (``Deviation.row_approach, ``Deviation.spike),
     (``Deviation.regular_approach, ``Deviation.regular_sequence),
-    (``Deviation.validity_test, ``Deviation.one_observation)]
+    (``Deviation.validity_test, ``Deviation.one_observation),
+    (``Deviation.flow_certificate, ``Deviation.max_flow_certifies),
+    (``Deviation.cost_cut, ``Deviation.min_cut),
+    (``Deviation.cut_table, ``Deviation.comb_loss),
+    (``Deviation.zhang_yeung, ``Deviation.twin_joint),
+    (``Deviation.zhang_yeung, ``Deviation.five_columns),
+    (``Deviation.zy_moment, ``Deviation.zhang_yeung),
+    (``Deviation.zy_moment, ``Deviation.cost_zy),
+    (``Deviation.four_least, ``Deviation.least_dual)]
   let mut all : NameSet := {}
   let mut mods := #[]
   let mut count : Nat := 0
@@ -216,7 +262,7 @@ run_cmd do
       seen := seen.insert n
       let some idx := env.getModuleIdxFor? n | continue
       let mod := env.header.moduleNames[idx]!
-      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents].contains mod do continue
+      unless [`Fibers, `Relative, `Layer, `Change, `Gibbs, `Deviation, `Rare, `Uniform, `Sharp, `Transfers, `FiberPower, `Profiles, `Product, `Continuations, `DegreeEntropy, `Orders, `Contacts, `Signed, `Mixture, `Schema, `Models, `Types, `Cone, `Moment, `Joint, `Least, `Several, `Program, `Shannon, `Powers, `Exponents, `Flow, `Listed, `Copy, `Examples, `SixRows, `Vectors].contains mod do continue
       unless mods.contains mod do mods := mods.push mod
       unless all.contains n do
         all := all.insert n

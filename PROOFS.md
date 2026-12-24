@@ -18,6 +18,10 @@ Version 1.0.0 checked the finite steps described in the numbered sections below 
 | Theorem 5 | `full_fibers` and `fibers_unbounded` in [Powers](lean/Powers.lean), with `unitMin_least` and `topCost_greatest` for the two extrema in (15). |
 | After Theorem 5 | In [Exponents](lean/Exponents.lean), `regular_power`, `regular_approach` and `row_approach` show which tables reach each term. `nonnegative_exponent` and `nonpositive_exponent` treat powers of one sign, and `pairTwo_exponent`, `pairTwo_regular`, `cross_rows` and `cross_power` the grid example. `validity_test`, `entropy_term_wins` and `unitMin_smul` are the comparisons which decide validity. |
 | Submodularity | `cone_submodular` in [Shannon](lean/Shannon.lean). |
+| Section 2.3 | `comb_loss` in [Listed](lean/Listed.lean) gives the losses at the exceptional row of the table with M rows per chosen closed set, and `binary_loss` the variant with binary coordinates. |
+| Section 3 | [Flow](lean/Flow.lean) proves that a maximum flow exists on a finite order and that its transfers certify the best upward closed choice, with `min_cut_up` and `min_cut_selects` for minimum cuts. [Listed](lean/Listed.lean) applies this to the listed closures: `cost_listed`, `cost_cut`, `cut_selection` and `flow_certificate`. `tops_cover` and `cut_table` give the small table read off from a cut. |
+| Zhang–Yeung | `zhang_yeung` in [Copy](lean/Copy.lean) proves the inequality from two rows drawn independently given a common key and eleven elemental inequalities. [Examples](lean/Examples.lean) has the price six, its transfers, the five maximal omitted sets and the prices of mutual information. `six_critical` and `six_above` in [SixRows](lean/SixRows.lean) enclose the two moments. |
+| Examples of Section 4 | `fifths_least`, `four_least`, `four_occurs` and `four_classical` in [Vectors](lean/Vectors.lean). |
 
 ## 1. From a schema to the Lean predicates
 

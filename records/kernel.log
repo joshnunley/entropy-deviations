@@ -31,6 +31,12 @@ compiling Program
 compiling Shannon
 compiling Powers
 compiling Exponents
+compiling Flow
+compiling Listed
+compiling Copy
+compiling Examples
+compiling SixRows
+compiling Vectors
 compiling Audit
 Deviation.cross_entropy depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.data_processing depends on axioms [propext, Classical.choice, Quot.sound]
@@ -127,7 +133,39 @@ Deviation.pairTwo_regular depends on axioms [propext, Classical.choice, Quot.sou
 Deviation.cross_power depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.validity_test depends on axioms [propext, Classical.choice, Quot.sound]
 Deviation.entropy_term_wins depends on axioms [propext, Classical.choice, Quot.sound]
-Checked 589 project declarations in modules [Relative,
+Deviation.max_flow_certifies depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.exact_certificate depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.min_cut_up depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.min_cut_selects depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.Flow.unused depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cost_listed depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cost_cut depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cut_selection depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.flow_certificate depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.exists_certificate depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.tops_cover depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cut_table depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.binary_loss depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.twin_joint depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zhang_yeung depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zy_information depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cost_condInfo depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cost_info depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.info_loss depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zyLeft_values depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zyLeft_total depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zy_negative_total depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.cost_zy depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zy_moment depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.zy_tops depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.six_critical depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.six_above depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.fifths_least depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.four_submodular depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.four_least depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.four_occurs depends on axioms [propext, Classical.choice, Quot.sound]
+Deviation.four_classical depends on axioms [propext, Classical.choice, Quot.sound]
+Checked 813 project declarations in modules [Relative,
  Fibers,
  Layer,
  Transfers,
@@ -157,8 +195,14 @@ Checked 589 project declarations in modules [Relative,
  Program,
  Shannon,
  Powers,
- Exponents]
-Checked 67 required transitive dependencies
+ Exponents,
+ Flow,
+ Listed,
+ Copy,
+ Examples,
+ SixRows,
+ Vectors]
+Checked 75 required transitive dependencies
 replaying Basics
 replaying Fibers
 replaying Relative
@@ -191,5 +235,11 @@ replaying Program
 replaying Shannon
 replaying Powers
 replaying Exponents
+replaying Flow
+replaying Listed
+replaying Copy
+replaying Examples
+replaying SixRows
+replaying Vectors
 replaying Audit
-PASS compiled and replayed 33 modules. Audited 95 endpoints.
+PASS compiled and replayed 39 modules. Audited 127 endpoints.
